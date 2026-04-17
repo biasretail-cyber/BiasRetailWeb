@@ -1,0 +1,3 @@
+# DEPRECATED — Caddy now runs in the shared reverse-proxy stack.
+# See ../reverse-proxy/Caddyfile for the active config.
+# This file is kept only for git history; it is NOT mounted by any compose file.

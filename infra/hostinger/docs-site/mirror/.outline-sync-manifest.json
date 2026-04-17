@@ -1,0 +1,218 @@
+{
+  "collections": [
+    {
+      "id": "1857fb02-1696-431a-b6b1-20a329aaea68",
+      "name": "Clients",
+      "url": "/collection/clients-lE1w2gD1TK"
+    },
+    {
+      "id": "9a470845-b793-4527-b49a-c9e08b0d9492",
+      "name": "Code",
+      "url": "/collection/code-8QYRG3RpwI"
+    },
+    {
+      "id": "ca0bf45a-89fc-44cd-bd1f-61387765e5fd",
+      "name": "Company",
+      "url": "/collection/company-gEPUTfJSj8"
+    },
+    {
+      "id": "7a24945c-d27e-4908-8b2e-90101b15bc7d",
+      "name": "Infra",
+      "url": "/collection/infra-lPMyrpI93b"
+    },
+    {
+      "id": "bbb91e14-895b-4f93-8a17-3fd655cef093",
+      "name": "Marketing",
+      "url": "/collection/marketing-FVxUY4H1A3"
+    },
+    {
+      "id": "4d9f9ab8-377e-44b3-bed2-014bbe449253",
+      "name": "Ops",
+      "url": "/collection/ops-xL818Gn2eY"
+    }
+  ],
+  "documents": [
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Clients",
+      "id": "97b766da-97f6-4999-b0e1-d807e3667830",
+      "path": "clients/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-NE3NYddOp4"
+    },
+    {
+      "breadcrumbs": [
+        "Starting a New Client"
+      ],
+      "collection": "Clients",
+      "id": "e76ba05f-ad36-44b0-99cd-d12c95656824",
+      "path": "clients/starting-a-new-client/README.md",
+      "title": "Starting a New Client",
+      "url": "/doc/starting-a-new-client-EnE41TIgql"
+    },
+    {
+      "breadcrumbs": [
+        "Finished Engagements"
+      ],
+      "collection": "Clients",
+      "id": "2d1576bb-1d96-4999-9065-4dcf642e1c47",
+      "path": "clients/finished-engagements/README.md",
+      "title": "Finished Engagements",
+      "url": "/doc/finished-engagements-S5UiWMr4oF"
+    },
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Code",
+      "id": "547ba658-7d8a-4cd5-af62-57a516b56ce6",
+      "path": "code/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-WItG5314hP"
+    },
+    {
+      "breadcrumbs": [
+        "Starting a New Project"
+      ],
+      "collection": "Code",
+      "id": "12f5f33c-3589-4c6a-9e3f-bec3301e8af4",
+      "path": "code/starting-a-new-project/README.md",
+      "title": "Starting a New Project",
+      "url": "/doc/starting-a-new-project-r6fO1cWcfY"
+    },
+    {
+      "breadcrumbs": [
+        "Project Buckets"
+      ],
+      "collection": "Code",
+      "id": "ba7bebce-d639-47b1-bc91-8a7d4d4990d7",
+      "path": "code/project-buckets/README.md",
+      "title": "Project Buckets",
+      "url": "/doc/project-buckets-QvngCOOArp"
+    },
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Company",
+      "id": "4d156868-eef0-4461-a85d-59e28eb6ee02",
+      "path": "company/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-g98Q3RwEdV"
+    },
+    {
+      "breadcrumbs": [
+        "Domains & Services"
+      ],
+      "collection": "Company",
+      "id": "899e8181-ee27-4eb0-bb91-96b39cca14c5",
+      "path": "company/domains-services/README.md",
+      "title": "Domains & Services",
+      "url": "/doc/domains-services-7Zz6aMeczA"
+    },
+    {
+      "breadcrumbs": [
+        "Conventions"
+      ],
+      "collection": "Company",
+      "id": "995b0bb5-bd0f-492b-bbf1-50b7ef1b5bd1",
+      "path": "company/conventions/README.md",
+      "title": "Conventions",
+      "url": "/doc/conventions-FU0K5wQ9n2"
+    },
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Infra",
+      "id": "eb087cc1-03c6-4e65-8ee6-b04b985d423a",
+      "path": "infra/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-qLYkrt7t5J"
+    },
+    {
+      "breadcrumbs": [
+        "DNS Map"
+      ],
+      "collection": "Infra",
+      "id": "04de925e-08e9-407f-bb57-385b143f816d",
+      "path": "infra/dns-map/README.md",
+      "title": "DNS Map",
+      "url": "/doc/dns-map-D8oyx4DTBi"
+    },
+    {
+      "breadcrumbs": [
+        "GitHub & Repo Rules"
+      ],
+      "collection": "Infra",
+      "id": "84401f89-36b2-4783-8622-affe59164c50",
+      "path": "infra/github-repo-rules/README.md",
+      "title": "GitHub & Repo Rules",
+      "url": "/doc/github-repo-rules-3aGJ90EZHP"
+    },
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Marketing",
+      "id": "9e870d41-14f2-4409-b187-0ff63d8b31d1",
+      "path": "marketing/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-VixPL6wh6D"
+    },
+    {
+      "breadcrumbs": [
+        "Brand Basics"
+      ],
+      "collection": "Marketing",
+      "id": "3c4fb0de-96b7-45a6-b3d7-091b8aab363f",
+      "path": "marketing/brand-basics/README.md",
+      "title": "Brand Basics",
+      "url": "/doc/brand-basics-VqGbscoRMn"
+    },
+    {
+      "breadcrumbs": [
+        "Social Channels"
+      ],
+      "collection": "Marketing",
+      "id": "2c80670e-0770-4dc9-8bcc-eb0f29857402",
+      "path": "marketing/social-channels/README.md",
+      "title": "Social Channels",
+      "url": "/doc/social-channels-CjAkgfTmyO"
+    },
+    {
+      "breadcrumbs": [
+        "Overview"
+      ],
+      "collection": "Ops",
+      "id": "eab7b7cb-6b40-402f-92fc-734aabb19088",
+      "path": "ops/overview/README.md",
+      "title": "Overview",
+      "url": "/doc/overview-O5KvMHXFMf"
+    },
+    {
+      "breadcrumbs": [
+        "Finance"
+      ],
+      "collection": "Ops",
+      "id": "dcc6e8d9-7284-4c74-a59b-d3ebd9c2f44e",
+      "path": "ops/finance/README.md",
+      "title": "Finance",
+      "url": "/doc/finance-uvAelUBDHR"
+    },
+    {
+      "breadcrumbs": [
+        "SOPs, Legal & HR"
+      ],
+      "collection": "Ops",
+      "id": "aa458a03-c435-43ef-a92c-be6360f8a502",
+      "path": "ops/sops-legal-hr/README.md",
+      "title": "SOPs, Legal & HR",
+      "url": "/doc/sops-legal-hr-4gh2CnXb1s"
+    }
+  ],
+  "source": "https://docs.zaadcore.cloud",
+  "syncedAt": "2026-04-17T12:44:54.007640+00:00"
+}

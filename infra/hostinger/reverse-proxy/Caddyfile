@@ -1,0 +1,83 @@
+# Shared Caddy reverse proxy for Zaadcore VPS.
+# DNS A records must point every subdomain listed here → 82.29.162.140.
+# Caddy provisions/renews Let's Encrypt certs automatically.
+
+# ── Global options ───────────────────────────────────────────────
+{
+    email ops@zaadcore.cloud
+    # Enable for first-boot testing (remove for production):
+    # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 100mb
+            roll_keep 5
+        }
+    }
+}
+
+# ── Reusable security headers snippet ────────────────────────────
+(secure_headers) {
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}
+
+# ── docs.zaadcore.cloud — Outline wiki ─────────────────────────────
+docs.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy outline:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# ── books.zaadcore.cloud — Akaunting ───────────────────────────────
+books.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy akaunting:80 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# ── auth.zaadcore.cloud — Authentik SSO ─────────────────────────────
+auth.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy authentik-server:9000 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# ── admin.zaadcore.cloud — Internal control room ───────────────────
+admin.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    # Keep the portal public until the Authentik provider has been bootstrapped.
+    # After infra/hostinger/auth-site/configure-admin-sso.sh succeeds, replace this
+    # public block with the authenticated route below and reload Caddy.
+    #
+    # route {
+    #     reverse_proxy /outpost.goauthentik.io/* authentik-server:9000
+    #
+    #     forward_auth authentik-server:9000 {
+    #         uri /outpost.goauthentik.io/auth/caddy
+    #         copy_headers X-Authentik-Username X-Authentik-Groups X-Authentik-Entitlements X-Authentik-Email X-Authentik-Name X-Authentik-Uid X-Authentik-Jwt X-Authentik-Meta-Jwks X-Authentik-Meta-Outpost X-Authentik-Meta-Provider X-Authentik-Meta-App X-Authentik-Meta-Version
+    #         trusted_proxies private_ranges
+    #     }
+    #
+    #     root * /srv/admin-portal
+    #     file_server
+    # }
+
+    root * /srv/admin-portal
+    file_server
+}

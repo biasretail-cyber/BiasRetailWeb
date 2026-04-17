@@ -1,0 +1,20 @@
+{
+  "sourceDocument": "infra/hostinger/docs-site/mirror/marketing/brand-basics/README.md",
+  "syncedAt": "2026-04-17T12:44:54.007640+00:00",
+  "tokens": {
+    "accent_color": "#ff8c7a",
+    "background_accent_color": "#0e2237",
+    "background_color": "#07111f",
+    "body_font": "Space Grotesk",
+    "border_color": "rgba(149, 194, 255, 0.18)",
+    "heading_font": "Space Grotesk",
+    "mono_font": "IBM Plex Mono",
+    "muted_text_color": "#98aac2",
+    "primary_color": "#56D6FF",
+    "secondary_color": "#84f5cc",
+    "surface_color": "rgba(10, 27, 44, 0.82)",
+    "surface_strong_color": "rgba(7, 18, 31, 0.92)",
+    "text_color": "#edf4ff",
+    "warm_accent_color": "#ffc56e"
+  }
+}

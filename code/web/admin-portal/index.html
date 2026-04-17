@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zaadcore Control Room</title>
+    <meta
+      name="description"
+      content="Single front door for Zaadcore systems, workspaces, and operational context."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brand-theme.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Zaadcore</p>
+          <h1>Control Room</h1>
+        </div>
+        <div class="topbar-meta">
+          <span>One front door</span>
+          <span>Separate systems</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Operating surface</p>
+            <h2>Run the company from one place without collapsing everything into one app.</h2>
+            <p class="hero-text">
+              Docs stays docs. Books stays books. Git stays Git. This portal is the
+              navigation shell, the status board, and the place to launch the right
+              system fast.
+            </p>
+          </div>
+          <div class="hero-aside">
+            <div class="metric-tile">
+              <span class="metric-label">Active surfaces</span>
+              <strong class="metric-value">6</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Primary host</span>
+              <strong class="metric-value mono">82.29.162.140</strong>
+            </div>
+            <div class="metric-tile attention">
+              <span class="metric-label">Finance route</span>
+              <strong class="metric-value">DNS pending</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <p class="eyebrow">Launchpad</p>
+            <h3>Core systems</h3>
+          </div>
+          <div id="system-grid" class="system-grid"></div>
+        </section>
+
+        <section class="split-layout">
+          <article class="panel">
+            <div class="section-heading compact">
+              <p class="eyebrow">Company map</p>
+              <h3>Workspace buckets</h3>
+            </div>
+            <div id="bucket-grid" class="bucket-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading compact">
+              <p class="eyebrow">Operating model</p>
+              <h3>How this stays clean</h3>
+            </div>
+            <ul class="principles">
+              <li>Use Outline for shared documentation and team-readable process.</li>
+              <li>Use Akaunting for invoices, expenses, and financial reporting.</li>
+              <li>Keep infra, secrets, and production runbooks in Git and the vault.</li>
+              <li>Add SSO in front later instead of trying to merge unrelated systems.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <p class="eyebrow">Next moves</p>
+            <h3>Stabilize the control plane</h3>
+          </div>
+          <div id="next-grid" class="next-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

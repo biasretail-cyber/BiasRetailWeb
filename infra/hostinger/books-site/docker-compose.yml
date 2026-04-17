@@ -1,0 +1,94 @@
+# Akaunting (self-hosted bookkeeping) for Zaadcore.
+# Reached at books.zaadcore.cloud via the shared Caddy reverse proxy.
+# Akaunting attaches to `internal` (for its DB/Redis) and `zaad-public` (for Caddy).
+#
+# Prereq: the reverse-proxy stack must be up first (creates the zaad-public network).
+
+services:
+  akaunting:
+    image: akaunting/akaunting:latest
+    container_name: akaunting
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    env_file: ./.env
+    environment:
+      # First-boot installer fills these into .env.docker inside the container.
+      # After install, Akaunting reads config from its own .env — values below
+      # are only consumed on first launch.
+      AKAUNTING_SETUP: "true"
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PREFIX: ${DB_PREFIX}
+      # The current official image does not ship the PHP Redis extension,
+      # so first boot must use filesystem-backed cache/session storage.
+      CACHE_DRIVER: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      APP_URL: ${APP_URL}
+      LOCALE: ${LOCALE}
+      APP_TIMEZONE: ${APP_TIMEZONE}
+      COMPANY_NAME: ${COMPANY_NAME}
+      COMPANY_EMAIL: ${COMPANY_EMAIL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      MAIL_DRIVER: smtp
+      MAIL_HOST: ${SMTP_HOST}
+      MAIL_PORT: ${SMTP_PORT}
+      MAIL_USERNAME: ${SMTP_USERNAME}
+      MAIL_PASSWORD: ${SMTP_PASSWORD}
+      MAIL_ENCRYPTION: tls
+      MAIL_FROM_ADDRESS: ${SMTP_FROM_EMAIL}
+      MAIL_FROM_NAME: ${COMPANY_NAME}
+    volumes:
+      - akaunting-data:/var/www/html/storage
+      - akaunting-modules:/var/www/html/modules
+    networks:
+      - internal
+      - zaad-public
+
+  mariadb:
+    image: mariadb:11
+    container_name: akaunting-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: akaunting-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+  zaad-public:
+    external: true
+
+volumes:
+  akaunting-data:
+  akaunting-modules:
+  mariadb-data:
+  redis-data:

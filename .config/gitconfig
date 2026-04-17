@@ -1,0 +1,20 @@
+; Zaadcore Git identity. Included by ~/.gitconfig via:
+;   [includeIf "gitdir:~/Desktop/Personal/zaadcore/"]
+;     path = ~/Desktop/Personal/zaadcore/.config/gitconfig
+; See infra/github/SSH-SETUP.md.
+
+[user]
+  name = Zaadcore
+  email = zaadcore@example.com   ; replace with the Zaadcore email you want on commits
+
+[core]
+  sshCommand = ssh -i ~/.ssh/id_ed25519_zaadcore
+
+[commit]
+  gpgsign = false                ; flip to true after setting up a signing key
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase = true

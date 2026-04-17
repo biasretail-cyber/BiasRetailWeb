@@ -1,0 +1,31 @@
+# Shared Caddy reverse proxy for all Zaadcore VPS services.
+# Fronts Outline (docs.zaadcore.cloud), Akaunting (books.zaadcore.cloud), and any future services.
+# Each service joins the external `zaad-public` Docker network; Caddy addresses them by container name.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/admin-portal:/srv/admin-portal:ro
+      - caddy-data:/data
+      - caddy-config:/config
+      - caddy-logs:/var/log/caddy
+    networks:
+      - zaad-public
+
+networks:
+  zaad-public:
+    name: zaad-public
+    driver: bridge
+
+volumes:
+  caddy-data:
+  caddy-config:
+  caddy-logs:

@@ -1,0 +1,22 @@
+/* Generated from Outline Brand Basics. Do not edit by hand. */
+/* Source: infra/hostinger/docs-site/mirror/marketing/brand-basics/README.md */
+/* Synced at: 2026-04-17T12:44:54.007640+00:00 */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap");
+
+:root {
+  --brand-heading-font: "Space Grotesk", sans-serif;
+  --brand-body-font: "Space Grotesk", sans-serif;
+  --brand-mono-font: "IBM Plex Mono", monospace;
+  --bg: #07111f;
+  --bg-accent: #0e2237;
+  --panel: rgba(10, 27, 44, 0.82);
+  --panel-strong: rgba(7, 18, 31, 0.92);
+  --line: rgba(149, 194, 255, 0.18);
+  --text: #edf4ff;
+  --muted: #98aac2;
+  --cyan: #56D6FF;
+  --mint: #84f5cc;
+  --amber: #ffc56e;
+  --coral: #ff8c7a;
+}
