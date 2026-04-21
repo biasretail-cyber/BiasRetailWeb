@@ -28,14 +28,6 @@ credentials:
   system:
     domainCredentials:
       - credentials:
-          - basicSSHUserPrivateKey:
-              scope: GLOBAL
-              id: "zaadcore-vps-ssh"
-              username: "${JENKINS_VPS_SSH_USERNAME}"
-              description: "Zaadcore VPS deploy SSH key"
-              privateKeySource:
-                directEntry:
-                  privateKey: "${readFile:/run/jenkins-secrets/zaadcore_vps_ed25519}"
           - usernamePassword:
               scope: GLOBAL
               id: "${JENKINS_PIPELINE_CREDENTIALS_ID}"
@@ -89,6 +81,38 @@ jobs:
 
       pipelineJob('zaadcore-landing') {
         description('CI/CD entrypoint for the standalone zaadcore.com landing repo.')
+        logRotator {
+          numToKeep(20)
+          artifactNumToKeep(10)
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url(repoUrl)
+                  if (credentialsId?.trim()) {
+                    credentials(credentialsId)
+                  }
+                }
+                branch(branchName)
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers {
+          scm('H/5 * * * *')
+        }
+      }
+  - script: |
+      def repoUrl = System.getenv('BASIL_RETAIL_CMS_REPO_URL') ?: 'https://github.com/zaadcore/basil-retail-cms.git'
+      def branchName = System.getenv('BASIL_RETAIL_CMS_BRANCH') ?: 'main'
+      def credentialsId = System.getenv('BASIL_RETAIL_CMS_CREDENTIALS_ID') ?: (System.getenv('JENKINS_PIPELINE_CREDENTIALS_ID') ?: '')
+
+      pipelineJob('basil-retail-cms') {
+        description('CI entrypoint for the standalone Basil Retail CMS repo.')
         logRotator {
           numToKeep(20)
           artifactNumToKeep(10)

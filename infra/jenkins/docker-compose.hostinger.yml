@@ -1,0 +1,10 @@
+services:
+  jenkins:
+    networks:
+      - default
+      - zaad-public
+
+networks:
+  zaad-public:
+    external: true
+    name: zaad-public

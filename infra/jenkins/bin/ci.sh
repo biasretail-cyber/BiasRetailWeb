@@ -58,6 +58,7 @@ validate_compose_files() {
     "$ROOT_DIR/infra/hostinger/docs-sync/docker-compose.yml"
     "$ROOT_DIR/infra/hostinger/auth-site/docker-compose.yml"
     "$ROOT_DIR/infra/jenkins/docker-compose.yml"
+    "$ROOT_DIR/infra/jenkins/docker-compose.hostinger.yml"
   )
 
   local compose_file
