@@ -13,6 +13,7 @@ Keep this file current — think of it as DNS-as-text. When you change a record,
 | A     | `books`                  | `82.29.162.140`            | 300  | Akaunting bookkeeping (VPS) |
 | A     | `admin`                  | `82.29.162.140`            | 300  | Internal admin portal (VPS) |
 | A     | `auth`                   | `82.29.162.140`            | 300  | Authentik SSO (VPS) |
+| A     | `basil-cms`              | `82.29.162.140`            | 300  | Basil Retail Directus admin/API (VPS) |
 | CNAME | `www`                    | `zaadcore.cloud.`          | 300  | www → apex |
 | MX    | `@`                      | _(Google Workspace MX set)_| 3600 | Gmail for the domain |
 | TXT   | `@`                      | `"v=spf1 include:_spf.google.com ~all"` | 3600 | SPF |
@@ -34,5 +35,6 @@ dig +short <subdomain>.zaadcore.cloud
 | `books.zaadcore.cloud` | VPS 82.29.162.140 | Akaunting bookkeeping |
 | `admin.zaadcore.cloud` | VPS 82.29.162.140 | Internal admin portal / control room |
 | `auth.zaadcore.cloud`  | VPS 82.29.162.140 | Authentik SSO / IdP |
+| `basil-cms.zaadcore.cloud` | VPS 82.29.162.140 | Basil Retail Directus admin/API |
 | `app.zaadcore.cloud`   | TBD               | Reserved for a future product |
 | `api.zaadcore.cloud`   | TBD               | Reserved for a future backend |

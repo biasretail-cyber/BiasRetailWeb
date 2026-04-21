@@ -56,6 +56,16 @@ auth.zaadcore.cloud {
     }
 }
 
+# ── basil-cms.zaadcore.cloud — Basil Retail Directus ───────────────
+basil-cms.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy basil-retail-cms:8055 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
 # ── admin.zaadcore.cloud — Internal control room ───────────────────
 admin.zaadcore.cloud {
     import secure_headers
