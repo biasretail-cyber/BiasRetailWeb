@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    build: .
+    image: zaadcore/jenkins-controller:latest
+    container_name: jenkins
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_home/casc.yaml
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - ./casc.yaml:/var/jenkins_home/casc.yaml:ro
+      - ${HOME}/.ssh/id_ed25519_zaadcore:/run/jenkins-secrets/zaadcore_vps_ed25519:ro
+
+volumes:
+  jenkins-home:

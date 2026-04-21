@@ -37,12 +37,13 @@ fi
 | Anthropic | `ANTHROPIC_API_KEY` | console.anthropic.com | |
 | Stripe | `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` | dashboard.stripe.com/apikeys | separate test/live |
 | GitHub | `GITHUB_TOKEN` | github.com/settings/tokens?type=beta | fine-grained, repo-scoped |
+| Jenkins | `JENKINS_ADMIN_PASSWORD`, `JENKINS_GITHUB_TOKEN` | Jenkins UI / GitHub token settings / 1Password | bootstrap admin password plus the HTTPS PAT used to seed Jenkins checkout credentials for the private repos; the VPS deploy private key stays outside the repo at `~/.ssh/id_ed25519_zaadcore` |
 | Hostinger | `HOSTINGER_API_TOKEN` | hPanel → API | treat as root — full account control |
 | Slack | `SLACK_BOT_TOKEN` | api.slack.com/apps | prefer Cowork Slack connector for day-to-day |
 | Gmail | `GMAIL_SEND_FROM` | n/a (address only) | outbound mail uses Cowork Gmail connector |
 | ClickUp | `CLICKUP_API_TOKEN`, `CLICKUP_WORKSPACE_ID` | app.clickup.com/settings/apps | prefer Cowork ClickUp connector |
 | Google Drive | `GDRIVE_SERVICE_ACCOUNT_JSON` | Google Cloud → IAM & Admin | path to JSON file outside the repo |
-| Authentik (SSO) | `AUTHENTIK_BOOTSTRAP_TOKEN`, `AUTHENTIK_BOOTSTRAP_PASSWORD`, `AUTHENTIK_SECRET_KEY` | auth.zaadcore.cloud / 1Password | bootstrap token is also a bearer token for the Authentik API; container secrets live only on the VPS at `/opt/auth-site/.env` |
+| Authentik (SSO) | `AUTHENTIK_BOOTSTRAP_TOKEN`, `AUTHENTIK_BOOTSTRAP_PASSWORD`, `AUTHENTIK_SECRET_KEY`, `AUTHENTIK_GOOGLE_CLIENT_ID`, `AUTHENTIK_GOOGLE_CLIENT_SECRET` | auth.zaadcore.cloud / Google Cloud Console / 1Password | bootstrap token is also a bearer token for the Authentik API; Google client values are for the upstream Google login source; container secrets live only on the VPS at `/opt/auth-site/.env` |
 | Outline (wiki) | `OUTLINE_API_TOKEN` | docs.zaadcore.cloud → Settings → API | used by the one-way repo mirror as well; container secrets live only on the VPS at `/opt/docs-site/.env` |
 | Akaunting (books) | `AKAUNTING_API_TOKEN` | books.zaadcore.cloud → Settings → API Tokens | container secrets live only on the VPS at `/opt/books-site/.env` |
 

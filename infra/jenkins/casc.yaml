@@ -1,0 +1,116 @@
+jenkins:
+  systemMessage: |
+    Zaadcore Jenkins controller.
+    Seeded credentials:
+      - Root repo checkout credential id: ${JENKINS_PIPELINE_CREDENTIALS_ID}
+      - Landing repo checkout credential id: ${ZAADCORE_LANDING_CREDENTIALS_ID}
+      - VPS deploy SSH credential id: zaadcore-vps-ssh
+  numExecutors: ${JENKINS_EXECUTORS}
+  mode: NORMAL
+  scmCheckoutRetryCount: 2
+  crumbIssuer:
+    standard: {}
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "${JENKINS_URL}"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: "zaadcore-vps-ssh"
+              username: "${JENKINS_VPS_SSH_USERNAME}"
+              description: "Zaadcore VPS deploy SSH key"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/run/jenkins-secrets/zaadcore_vps_ed25519}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "${JENKINS_PIPELINE_CREDENTIALS_ID}"
+              username: "${JENKINS_GITHUB_USERNAME}"
+              password: "${JENKINS_GITHUB_TOKEN}"
+              description: "GitHub HTTPS token for zaadcore/zd_cloud checkout"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "${ZAADCORE_LANDING_CREDENTIALS_ID}"
+              username: "${JENKINS_GITHUB_USERNAME}"
+              password: "${JENKINS_GITHUB_TOKEN}"
+              description: "GitHub HTTPS token for zaadcore/zaadcore_website checkout"
+
+jobs:
+  - script: |
+      def repoUrl = System.getenv('JENKINS_PIPELINE_REPO_URL') ?: 'https://github.com/zaadcore/zd_cloud.git'
+      def branchName = System.getenv('JENKINS_PIPELINE_BRANCH') ?: 'main'
+      def credentialsId = System.getenv('JENKINS_PIPELINE_CREDENTIALS_ID') ?: ''
+
+      pipelineJob('zaadcore-monorepo') {
+        description('CI/CD entrypoint for Zaadcore projects via the root Jenkinsfile.')
+        logRotator {
+          numToKeep(20)
+          artifactNumToKeep(10)
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url(repoUrl)
+                  if (credentialsId?.trim()) {
+                    credentials(credentialsId)
+                  }
+                }
+                branch(branchName)
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers {
+          scm('H/5 * * * *')
+        }
+      }
+  - script: |
+      def repoUrl = System.getenv('ZAADCORE_LANDING_REPO_URL') ?: 'https://github.com/zaadcore/zaadcore_website.git'
+      def branchName = System.getenv('ZAADCORE_LANDING_BRANCH') ?: 'main'
+      def credentialsId = System.getenv('ZAADCORE_LANDING_CREDENTIALS_ID') ?: ''
+
+      pipelineJob('zaadcore-landing') {
+        description('CI/CD entrypoint for the standalone zaadcore.com landing repo.')
+        logRotator {
+          numToKeep(20)
+          artifactNumToKeep(10)
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url(repoUrl)
+                  if (credentialsId?.trim()) {
+                    credentials(credentialsId)
+                  }
+                }
+                branch(branchName)
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers {
+          scm('H/5 * * * *')
+        }
+      }
