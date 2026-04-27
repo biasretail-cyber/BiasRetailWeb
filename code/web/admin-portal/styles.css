@@ -370,4 +370,60 @@ body::before {
   .hero h2 {
     max-width: none;
   }
+
+/* --- Ledger Section --- */
+
+.ledger-container {
+  padding: 0 !important;
+  overflow-x: auto;
+  border-color: rgba(132, 245, 204, 0.25) !important;
+}
+
+.ledger-header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--brand-mono-font);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-row .partner-name {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.ledger-row .amount {
+  font-family: var(--brand-mono-font);
+  font-size: 1rem;
+}
+
+.ledger-row .total-amount {
+  color: var(--mint);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.ledger-placeholder {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
 }

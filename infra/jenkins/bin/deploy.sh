@@ -110,6 +110,15 @@ main() {
       "/opt/reverse-proxy" \
       "docker compose up -d"
   fi
+
+  if has_target zaadfin; then
+    deploy_stack \
+      "zaadfin" \
+      "$ROOT_DIR/infra/hostinger/zaadfin" \
+      "/opt/zaadfin" \
+      "docker compose up -d --build" \
+      --exclude='.env'
+  fi
 }
 
 main "$@"

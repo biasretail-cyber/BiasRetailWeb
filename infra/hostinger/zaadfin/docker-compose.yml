@@ -1,0 +1,22 @@
+services:
+  zaadfin-engine:
+    build: 
+      context: ../../../code/api/zaadfin-engine
+    container_name: zaadfin-engine
+    restart: unless-stopped
+    environment:
+      - PORT=3001
+      - DB_HOST=akaunting-mariadb
+      - DB_NAME=akaunting
+      - DB_USERNAME=akaunting
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PREFIX=zdc_
+    networks:
+      - books-site_internal
+      - zaad-public
+
+networks:
+  books-site_internal:
+    external: true
+  zaad-public:
+    external: true

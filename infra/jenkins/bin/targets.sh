@@ -12,6 +12,7 @@ ALL_TARGETS=(
   docs-site
   docs-sync
   reverse-proxy
+  zaadfin
 )
 
 if [[ "$DEPLOY_AUTH_SITE" == "true" ]]; then
@@ -64,6 +65,9 @@ while IFS= read -r changed_path; do
       if [[ "$DEPLOY_AUTH_SITE" == "true" ]]; then
         CHANGED_TARGETS[auth-site]=1
       fi
+      ;;
+    code/api/zaadfin-engine/* | infra/hostinger/zaadfin/*)
+      CHANGED_TARGETS[zaadfin]=1
       ;;
   esac
 done < <(git diff --name-only "$COMPARE_REF...HEAD")

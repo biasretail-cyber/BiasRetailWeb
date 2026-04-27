@@ -184,6 +184,55 @@ function renderNextSteps() {
     .join("");
 }
 
+async function renderLedger() {
+  const container = document.querySelector("#ledger-rows");
+  if (!container) return;
+
+  try {
+    const response = await fetch("https://fin.zaadcore.cloud/api/ledger");
+    if (!response.ok) throw new Error("API Offline");
+    const data = await response.json();
+    
+    container.innerHTML = data.partners
+      .map((partner) => {
+        const total = partner.share + partner.incentive;
+        return `
+          <div class="ledger-row">
+            <div class="partner-name">${partner.name}</div>
+            <div class="amount">${partner.share.toLocaleString()} AED</div>
+            <div class="amount">${partner.incentive.toLocaleString()} AED</div>
+            <div class="amount total-amount">${total.toLocaleString()} AED</div>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    console.warn("Using mock data: ZaadFin Engine not yet deployed.");
+    // Fallback to mock data for now
+    const mockPartners = [
+      { name: "Jasim", share: 12450.0, incentive: 0 },
+      { name: "Muhzin", share: 12450.0, incentive: 0 },
+      { name: "Haami", share: 12450.0, incentive: 4500.0 },
+      { name: "Aslam", share: 12450.0, incentive: 1200.0 },
+    ];
+    
+    container.innerHTML = mockPartners
+      .map((partner) => {
+        const total = partner.share + partner.incentive;
+        return `
+          <div class="ledger-row">
+            <div class="partner-name">${partner.name}</div>
+            <div class="amount">${partner.share.toLocaleString()} AED</div>
+            <div class="amount">${partner.incentive.toLocaleString()} AED</div>
+            <div class="amount total-amount">${total.toLocaleString()} AED</div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+}
+
 renderSystemCards();
 renderBuckets();
 renderNextSteps();
+renderLedger();

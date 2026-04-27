@@ -76,6 +76,16 @@ biasretail.zaadcore.cloud {
     }
 }
 
+# ── fin.zaadcore.cloud — ZaadFin Engine API ────────────────────────
+fin.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy zaadfin-engine:3001 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
 # ── admin.zaadcore.cloud — Internal control room ───────────────────
 admin.zaadcore.cloud {
     import secure_headers
