@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Bias Retail</title>
+  <meta name="description" content="Join Bias Retail and shape the future of experiential retail. Explore open positions across fashion, beauty, and culinary excellence.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ── Benefits ─── */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .benefit-item {
+      text-align: center;
+      padding: 2.8rem 2rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .benefit-item:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-4px);
+      box-shadow: 0 6px 24px rgba(28,26,23,0.08);
+    }
+
+    .benefit-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.4rem;
+      display: block;
+    }
+
+    .benefit-item h3 {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 0.7rem;
+    }
+
+    .benefit-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ── Jobs ─── */
+    .jobs-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .job-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2.2rem 2.5rem;
+      margin-bottom: 1.2rem;
+      transition: var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .job-card:last-child { margin-bottom: 0; }
+
+    .job-card:hover {
+      border-color: var(--accent-border);
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(28,26,23,0.08);
+    }
+
+    .job-info h3 {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 0.6rem;
+    }
+
+    .job-meta {
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .job-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+    .job-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 2px;
+      padding: 0.2rem 0.7rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    @media (max-width: 768px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+      .job-card { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .job-meta { flex-wrap: wrap; gap: 0.7rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="assets/logo.png" alt="Bias Retail" class="logo-img" onerror="this.style.display='none'">
+          <span class="logo-text">Bias Retail</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brands.html">Brands</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="careers.html" class="active">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle" aria-label="Toggle menu">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Work With Us</span>
+      <h1>Join Our Vision</h1>
+      <p>Shape the future of experiential retail with a dynamic, innovative, and passionate team.</p>
+    </div>
+  </div>
+
+  <!-- Why Work With Us -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Culture</span>
+        <h2>Why Work With Us?</h2>
+        <p>At Bias Retail, we don't just build brands; we cultivate talent. Be part of an ecosystem that thrives on creativity, operational excellence, and leadership.</p>
+      </div>
+
+      <div class="benefits-grid reveal">
+        <div class="benefit-item">
+          <span class="benefit-icon">🚀</span>
+          <h3>Growth Opportunities</h3>
+          <p>Continuous learning and clear career progression pathways within our diverse portfolio of iconic brands.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🌍</span>
+          <h3>Global Exposure</h3>
+          <p>Work directly with internationally acclaimed brands across fashion, beauty, and F&B on a regional scale.</p>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-icon">🤝</span>
+          <h3>Inclusive Culture</h3>
+          <p>A collaborative and empowering workplace that values every voice, background, and idea at the table.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section class="jobs-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Open Roles</span>
+        <h2>Open Positions</h2>
+        <p>Discover your next career milestone within the Bias Retail family.</p>
+      </div>
+
+      <div class="jobs-list">
+        <div class="job-card reveal">
+          <div class="job-info">
+            <span class="job-tag">American Vintage</span>
+            <h3>Retail Operations Manager</h3>
+            <div class="job-meta">
+              <span>📍 Dubai, UAE</span>
+              <span>⏱️ Full Time</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-outline">Apply Now</a>
+        </div>
+
+        <div class="job-card reveal">
+          <div class="job-info">
+            <span class="job-tag">The Face Shop</span>
+            <h3>Visual Merchandiser</h3>
+            <div class="job-meta">
+              <span>📍 Abu Dhabi, UAE</span>
+              <span>⏱️ Full Time</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-outline">Apply Now</a>
+        </div>
+
+        <div class="job-card reveal">
+          <div class="job-info">
+            <span class="job-tag">Alain Ducasse</span>
+            <h3>Guest Experience Executive</h3>
+            <div class="job-meta">
+              <span>📍 Dubai, UAE</span>
+              <span>⏱️ Full Time</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-outline">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-wrap">
+            <img src="assets/logo.png" alt="Bias Retail" class="footer-logo-img" onerror="this.style.display='none'">
+            <span class="footer-brand-name">Bias Retail</span>
+          </a>
+          <p>Curating exceptional retail ecosystems and empowering premier global brands across the UAE and beyond.</p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/company/al-ghurair-retail/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+            <a href="https://www.instagram.com/thefaceshopuae/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+            <a href="#" class="social-link" aria-label="Twitter">X</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@biasretail.com">contact@biasretail.com</a></li>
+            <li><a href="tel:+97141234567">+971 4 123 4567</a></li>
+            <li style="color:var(--text-muted); font-size:0.85rem; font-weight:300;">Dubai, United Arab Emirates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bias Retail LLC. All Rights Reserved. &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Terms of Use</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

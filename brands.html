@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Brands | Bias Retail</title>
+  <meta name="description" content="Explore our prestigious portfolio across fashion, beauty, and culinary excellence.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ── Brand Showcase ─── */
+    .brand-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .brand-item {
+      display: flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .brand-item:nth-child(even) { flex-direction: row-reverse; }
+
+    .brand-item:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(28,26,23,0.10);
+    }
+
+    .brand-image {
+      flex: 1;
+      min-height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-image img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s ease;
+      filter: brightness(0.88);
+    }
+
+    .brand-item:hover .brand-image img { transform: scale(1.04); }
+
+    .brand-content {
+      flex: 1;
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .brand-content h3 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .brand-content > p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+      font-weight: 300;
+    }
+
+    /* Discover toggle button */
+    .discover-btn {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--border-hover);
+      border-radius: 2px;
+      padding: 0.7rem 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-primary);
+      transition: var(--transition);
+      align-self: flex-start;
+    }
+
+    .discover-btn:hover, .discover-btn.open {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .brand-item { flex-direction: column !important; }
+      .brand-image { min-height: 280px; }
+      .brand-content { padding: 2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="assets/logo.png" alt="Bias Retail" class="logo-img" onerror="this.style.display='none'">
+          <span class="logo-text">Bias Retail</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brands.html" class="active">Brands</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle" aria-label="Toggle menu">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Portfolio</span>
+      <h1>Our Prestige Brands</h1>
+      <p>A highly curated selection of globally acclaimed brands defining modern luxury and lifestyle across the region.</p>
+    </div>
+  </div>
+
+  <!-- Brands Showcase -->
+  <section>
+    <div class="container">
+      <div class="brand-showcase">
+
+        <!-- ── American Vintage ────────────────────── -->
+        <div class="brand-item reveal">
+          <div class="brand-image">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=1000"
+              alt="American Vintage — fashion retail">
+          </div>
+          <div class="brand-content">
+            <span class="brand-tag">Bias Retail LLC · Fashion</span>
+            <h3>American Vintage</h3>
+            <p>American Vintage represents the intersection of casual wear and luxury, offering timeless, effortless wardrobe essentials. Under Bias Retail LLC, the brand has continuously reshaped the contemporary fashion landscape through authentic aesthetics and premium textiles.</p>
+            <button class="discover-btn" data-target="av-detail">Discover More ↓</button>
+
+            <!-- Expanded Detail -->
+            <div class="brand-detail" id="av-detail">
+              <div class="expand-stats">
+                <div class="expand-stat">
+                  <span class="stat-number">2005</span>
+                  <span class="stat-label">Founded</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">40+</span>
+                  <span class="stat-label">Countries</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">UAE</span>
+                  <span class="stat-label">GCC Presence</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>About the Brand</h4>
+                <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.75;font-weight:300;">Born in Marseille, American Vintage crafts laid-back essentials with a Californian spirit and French sensibility. Each piece is built from premium materials — soft cotton, fine wool, and luxury fabrics — designed to be worn season after season. Available exclusively at select Bias Retail locations across the UAE.</p>
+              </div>
+
+              <div class="expand-section">
+                <h4>Shop Online</h4>
+                <div class="marketplace-chips">
+                  <a href="https://www.american-vintage.com" target="_blank" rel="noopener" class="marketplace-chip">american-vintage.com</a>
+                  <span class="marketplace-chip">Namshi</span>
+                  <span class="marketplace-chip">Noon</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>Collection Highlights</h4>
+                <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.75;font-weight:300;">From lightweight summer tees to cosy knit sweaters, the collection spans Men's, Women's, and Kids' ranges — each embodying the brand's signature relaxed-luxe aesthetic.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── The Face Shop UAE ───────────────────── -->
+        <div class="brand-item reveal">
+          <div class="brand-image">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=1000"
+              alt="The Face Shop UAE — Korean beauty">
+          </div>
+          <div class="brand-content">
+            <span class="brand-tag">Al Ghurair Retail LLC · Beauty</span>
+            <h3>The Face Shop UAE</h3>
+            <p>Inspired by nature, The Face Shop is a globally renowned beauty pioneer. Proudly operated under Al Ghurair Retail LLC, it brings a rich heritage of natural Korean skincare and cosmetic innovation, delivering unparalleled glow and vitality to the UAE.</p>
+            <button class="discover-btn" data-target="tfs-detail">Discover More ↓</button>
+
+            <!-- Expanded Detail -->
+            <div class="brand-detail" id="tfs-detail">
+              <div class="expand-stats">
+                <div class="expand-stat">
+                  <span class="stat-number">16</span>
+                  <span class="stat-label">Stores Across GCC</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">2003</span>
+                  <span class="stat-label">Founded</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">30+</span>
+                  <span class="stat-label">Countries Globally</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>Shop Online</h4>
+                <div class="marketplace-chips">
+                  <a href="https://thefaceshopuae.com" target="_blank" rel="noopener" class="marketplace-chip">thefaceshopuae.com</a>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>Available on Your Favourite Platforms</h4>
+                <div class="marketplace-chips">
+                  <span class="marketplace-chip">Noon</span>
+                  <span class="marketplace-chip">Amazon</span>
+                  <span class="marketplace-chip">Namshi</span>
+                  <span class="marketplace-chip">Nysaa</span>
+                  <span class="marketplace-chip">Gold Apple</span>
+                  <span class="marketplace-chip">Talabat</span>
+                  <span class="marketplace-chip">Instashop</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>Customer Loyalty Programme</h4>
+                <div class="loyalty-box">
+                  <span class="loyalty-icon">⭐</span>
+                  <div>
+                    <h4>Hadiya App</h4>
+                    <p>Earn points with every purchase, enjoy exclusive member rewards, birthday gifts, and early access to launches. Download the Hadiya App to start earning today.</p>
+                    <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1rem;">
+                      <a href="https://apps.apple.com/ae/app/hadiya/id1419944933"
+                         target="_blank" rel="noopener"
+                         style="display:inline-flex; align-items:center; gap:0.6rem;
+                                background:#1c1a17; color:#fff; padding:0.6rem 1.2rem;
+                                border-radius:8px; font-size:0.8rem; font-family:'Inter',sans-serif;
+                                font-weight:500; text-decoration:none; letter-spacing:0.3px;
+                                transition:opacity 0.3s ease; border:none;"
+                         onmouseover="this.style.opacity='0.8'"
+                         onmouseout="this.style.opacity='1'">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        <span>
+                          <span style="font-size:0.62rem; display:block; line-height:1.2; opacity:0.75;">Download on the</span>
+                          App Store
+                        </span>
+                      </a>
+                      <a href="https://play.google.com/store/apps/details?id=in.loyalytics.hadiyaapp&hl=en"
+                         target="_blank" rel="noopener"
+                         style="display:inline-flex; align-items:center; gap:0.6rem;
+                                background:#1c1a17; color:#fff; padding:0.6rem 1.2rem;
+                                border-radius:8px; font-size:0.8rem; font-family:'Inter',sans-serif;
+                                font-weight:500; text-decoration:none; letter-spacing:0.3px;
+                                transition:opacity 0.3s ease; border:none;"
+                         onmouseover="this.style.opacity='0.8'"
+                         onmouseout="this.style.opacity='1'">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M3.18 23.76c.37.2.79.2 1.16.01l11.53-6.54-2.54-2.55-10.15 9.08zm-1.62-19.7c-.12.27-.18.57-.18.87v18.14c0 .3.06.6.18.87l.09.09 10.16-10.16v-.24L1.65 3.97l-.09.09zm19.91 8.83l-2.55-1.44-2.85 2.84 2.85 2.84 2.57-1.44c.73-.41.73-1.08-.02-1.8zm-17.86 9.3l11.53-6.54-2.55-2.55-8.98 9.09z"/></svg>
+                        <span>
+                          <span style="font-size:0.62rem; display:block; line-height:1.2; opacity:0.75;">Get it on</span>
+                          Google Play
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Alain Ducasse Cafe ──────────────────── -->
+        <div class="brand-item reveal">
+          <div class="brand-image">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1000"
+              alt="Alain Ducasse Cafe — fine dining restaurant interior">
+          </div>
+          <div class="brand-content">
+            <span class="brand-tag">Bias Restaurant LLC · F&amp;B</span>
+            <h3>Alain Ducasse Cafe</h3>
+            <p>The pinnacle of French gastronomy. Represented by Bias Restaurant LLC, the Alain Ducasse experience elevates fine dining to an art form, melding culinary excellence, legendary hospitality, and unparalleled ambiance in Dubai.</p>
+            <button class="discover-btn" data-target="ad-detail">Discover More ↓</button>
+
+            <!-- Expanded Detail -->
+            <div class="brand-detail" id="ad-detail">
+              <div class="expand-stats">
+                <div class="expand-stat">
+                  <span class="stat-number">3+</span>
+                  <span class="stat-label">Michelin Stars</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">50+</span>
+                  <span class="stat-label">Restaurants Global</span>
+                </div>
+                <div class="expand-stat">
+                  <span class="stat-number">Dubai</span>
+                  <span class="stat-label">GCC Flagship</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>The Experience</h4>
+                <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.75;font-weight:300;">Chef Alain Ducasse's Dubai concept offers an intimate café dining experience rooted in French culinary philosophy — celebrating seasonal ingredients, artisan technique, and extraordinary service. A destination for those who appreciate the finest things in life.</p>
+              </div>
+
+              <div class="expand-section">
+                <h4>Cuisine &amp; Offerings</h4>
+                <div class="marketplace-chips">
+                  <span class="marketplace-chip">French Cuisine</span>
+                  <span class="marketplace-chip">Artisan Pastry</span>
+                  <span class="marketplace-chip">Afternoon Tea</span>
+                  <span class="marketplace-chip">Private Dining</span>
+                  <span class="marketplace-chip">Chef's Tasting Menu</span>
+                </div>
+              </div>
+
+              <div class="expand-section">
+                <h4>Reservations &amp; Online</h4>
+                <div class="marketplace-chips">
+                  <a href="https://www.alain-ducasse.com" target="_blank" rel="noopener" class="marketplace-chip">alain-ducasse.com</a>
+                  <span class="marketplace-chip">Talabat</span>
+                  <span class="marketplace-chip">Noon Food</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-wrap">
+            <img src="assets/logo.png" alt="Bias Retail" class="footer-logo-img" onerror="this.style.display='none'">
+            <span class="footer-brand-name">Bias Retail</span>
+          </a>
+          <p>Curating exceptional retail ecosystems and empowering premier global brands across the UAE and beyond.</p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/company/al-ghurair-retail/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+            <a href="https://www.instagram.com/thefaceshopuae/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+            <a href="#" class="social-link" aria-label="Twitter">X</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@biasretail.com">contact@biasretail.com</a></li>
+            <li style="color:var(--text-muted); font-size:0.85rem; font-weight:300;">Al Fatan Plaza, Alquoz, Dubai</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bias Retail LLC. All Rights Reserved. &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Terms of Use</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Discover More expand toggle
+    document.querySelectorAll('.discover-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.dataset.target);
+        const isOpen = panel.classList.toggle('open');
+        btn.textContent = isOpen ? 'Show Less ↑' : 'Discover More ↓';
+        btn.classList.toggle('open', isOpen);
+      });
+    });
+  </script>
+</body>
+
+</html>

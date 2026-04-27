@@ -66,7 +66,7 @@ Zaadcore/
 - Zaadcore work uses a dedicated SSH key and Git identity. See `infra/github/SSH-SETUP.md`.
 - Commit author for anything inside `Zaadcore/`:
   - Name: `Zaadcore`
-  - Email: the Zaadcore-dedicated email on GitHub (set per-repo, not globally — a `.gitconfig` include is wired up by the SSH-SETUP guide).
+  - Email: the Zaadcore-dedicated email on GitHub (set per-repo, not globally).
 - Branch naming: `feat/<short>`, `fix/<short>`, `chore/<short>`, `client/<client>/<short>`.
 - PRs always have: summary, test plan, rollback note.
 - No force-push to `main`. Ever.
@@ -96,3 +96,6 @@ Zaadcore/
 ## 8. When in doubt
 
 Ask. A single clarifying question beats half a day of work on the wrong thing.
+
+---
+@AGENTS.md

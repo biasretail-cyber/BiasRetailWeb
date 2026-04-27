@@ -17,11 +17,17 @@ This folder lives at `~/Desktop/Personal/zaadcore` on zaadcore's machine.
 | `.config/` | Shared tooling (editorconfig, lint, prettier) |
 | `.keys-template/` | Placeholder files showing which keys exist (no real values) |
 
-## How to use it
+## Core Projects
 
-1. **Pick the right bucket.** Code → `code/`, a client deliverable → `clients/<client>/`, an internal doc → `ops/`.
-2. **Start from a template when one exists.** For new projects: copy `templates/new-project/`. For a new client: copy `clients/_template/`.
-3. **Claude reads `CLAUDE.md` automatically.** The root `CLAUDE.md` is inherited by every sub-project. Sub-projects can add their own for local overrides.
+### 1. Bias Retail App
+Next.js 16 marketing site with a lightweight admin console for managing brand data and editable site content.
+- **Stack:** Next.js 16, React 19, Prisma, PostgreSQL, Tailwind 4.
+- **Location:** Managed as the root application project in this repository.
+
+### 2. ZaadFin (Finance Engine)
+Custom financial operating system that calculates partner profits directly from the bookkeeping database.
+- **Stack:** Node.js, MariaDB.
+- **Location:** `code/api/zaadfin-engine/`
 
 ## Self-hosted services
 
@@ -31,27 +37,35 @@ Everything runs on the Hostinger VPS (`82.29.162.140`) behind a shared Caddy rev
 |---|---|---|
 | `https://docs.zaadcore.cloud`  | Outline wiki — partner-facing docs | `infra/hostinger/docs-site/` |
 | `https://books.zaadcore.cloud` | Akaunting — bookkeeping / invoices  | `infra/hostinger/books-site/` |
-
-Partners sign in with their Zaadcore Google account. Git is the operational workspace (secrets, infra, code); the wiki is the read/edit surface; Akaunting is the money surface.
-
-Shared proxy: `infra/hostinger/reverse-proxy/` — add a new subdomain by appending a 4-line block to its `Caddyfile` and reloading.
+| `https://admin.zaadcore.cloud` | Control Room — internal ops portal  | `code/web/admin-portal/` |
+| `https://fin.zaadcore.cloud`   | ZaadFin API — profit distribution  | `code/api/zaadfin-engine/` |
 
 ## Key docs to read once
 
 - [`CLAUDE.md`](./CLAUDE.md) — global rules Claude follows everywhere in this tree
 - [`SECRETS.md`](./SECRETS.md) — how secrets are stored and referenced (nothing real lives in this repo)
 - [`CONNECTORS.md`](./CONNECTORS.md) — which Cowork MCPs/integrations Zaadcore uses
-- [`infra/github/SSH-SETUP.md`](./infra/github/SSH-SETUP.md) — dedicated SSH key + Git identity setup
-- [`infra/jenkins/README.md`](./infra/jenkins/README.md) — Jenkins bootstrap, webhook wiring, and daily CI/CD workflow
-- [`infra/hostinger/reverse-proxy/README.md`](./infra/hostinger/reverse-proxy/README.md) — the shared proxy pattern
-- [`infra/hostinger/docs-site/DEPLOY.md`](./infra/hostinger/docs-site/DEPLOY.md) — stand up the partner wiki
-- [`infra/hostinger/books-site/DEPLOY.md`](./infra/hostinger/books-site/DEPLOY.md) — stand up bookkeeping
-- [`ops/sops/adr/0001-wiki-tool.md`](./ops/sops/adr/0001-wiki-tool.md) — why we chose Outline
-- [`ops/sops/adr/0002-bookkeeping-tool.md`](./ops/sops/adr/0002-bookkeeping-tool.md) — why we chose Akaunting
+- [`infra/jenkins/README.md`](./infra/jenkins/README.md) — CI/CD workflow
 
-## Conventions at a glance
+---
 
-- Client slugs: lowercase-hyphenated (`acme-corp`, not `AcmeCorp`)
-- Branch names: `feat/…`, `fix/…`, `chore/…`, `client/<client>/<short>`
-- Never commit secrets. See `SECRETS.md`.
-- Never create a new top-level sibling folder — fit it into an existing bucket, or open `CLAUDE.md` and propose a new one.
+## Bias Retail App Technical Setup
+
+### Requirements
+- Node.js 20, 22, or 24
+- npm 10+
+- PostgreSQL database reachable through `DATABASE_URL`
+
+### Local Development
+```bash
+npm ci
+npm run dev
+```
+The app runs at `http://localhost:3000`.
+
+### Database Setup
+```bash
+npm run prisma:generate
+npm run prisma:push
+npm run db:seed
+```

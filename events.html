@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Bias Retail</title>
+  <meta name="description" content="Stay updated with exclusive brand launches, pop-ups, and culinary masterclasses curated by Bias Retail.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-hero {
+      background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ── Events Grid ─── */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .event-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 36px rgba(28,26,23,0.09);
+    }
+
+    .event-img {
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+      filter: brightness(0.85);
+    }
+
+    .event-card:hover .event-img img { transform: scale(1.06); }
+
+    .event-date {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(12,12,13,0.72);
+      color: rgba(255,255,255,0.88);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      backdrop-filter: blur(6px);
+    }
+
+    .event-content {
+      padding: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-category {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+
+    .event-content h3 {
+      font-size: 1.35rem;
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+
+    .event-content p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      font-weight: 300;
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .event-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 3px;
+      transition: var(--transition);
+      margin-top: auto;
+      width: fit-content;
+    }
+
+    .event-link:hover { color: var(--accent); }
+
+    /* Featured */
+    .event-card.event-featured {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      min-height: 420px;
+    }
+
+    .event-card.event-featured .event-img {
+      flex: 1;
+      height: auto;
+      min-height: 100%;
+    }
+
+    .event-card.event-featured .event-content {
+      flex: 1;
+      padding: 3.5rem;
+      justify-content: center;
+    }
+
+    .event-card.event-featured h3 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    }
+
+    @media (max-width: 768px) {
+      .event-card.event-featured { flex-direction: column; }
+      .event-card.event-featured .event-img { min-height: 260px; }
+      .event-card.event-featured .event-content { padding: 2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="assets/logo.png" alt="Bias Retail" class="logo-img" onerror="this.style.display='none'">
+          <span class="logo-text">Bias Retail</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="brands.html">Brands</a></li>
+          <li><a href="events.html" class="active">Events</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle" aria-label="Toggle menu">&#9776;</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="section-label">Calendar</span>
+      <h1>Experiences & Events</h1>
+      <p>Exclusive brand launches, pop-ups, and culinary masterclasses curated by Bias Retail.</p>
+    </div>
+  </div>
+
+  <!-- Events Section -->
+  <section>
+    <div class="container">
+      <div class="event-grid">
+
+        <!-- Featured Event -->
+        <div class="event-card event-featured reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200"
+              alt="Exclusive Autumn Gastronomy Evening">
+            <div class="event-date">Oct 15, 2026</div>
+          </div>
+          <div class="event-content">
+            <div class="event-category">Alain Ducasse · Featured</div>
+            <h3>Exclusive Autumn Gastronomy Evening</h3>
+            <p>An awe-inspiring culinary journey hosted at the newly imagined Alain Ducasse venue in Dubai. Experience a tailored 7-course menu that honours the intersection of classic French technique and modern culinary art.</p>
+            <a href="#" class="btn btn-primary" style="width:fit-content;">Reserve Your Spot</a>
+          </div>
+        </div>
+
+        <!-- Regular Events -->
+        <div class="event-card reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=600"
+              alt="Winter Collection Premiere">
+            <div class="event-date">Nov 02, 2026</div>
+          </div>
+          <div class="event-content">
+            <div class="event-category">American Vintage</div>
+            <h3>Winter Collection Premiere</h3>
+            <p>Discover the latest winter essentials. A mesmerising showcase of premium textures and effortless style to elevate your seasonal wardrobe.</p>
+            <a href="#" class="event-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="event-card reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=600"
+              alt="Korean Beauty Masterclass">
+            <div class="event-date">Nov 18, 2026</div>
+          </div>
+          <div class="event-content">
+            <div class="event-category">The Face Shop UAE</div>
+            <h3>Korean Beauty Masterclass</h3>
+            <p>An interactive session focusing on the transformative power of natural Korean skincare routines. Expert consultations and exclusive product trials provided.</p>
+            <a href="#" class="event-link">Learn More</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo-wrap">
+            <img src="assets/logo.png" alt="Bias Retail" class="footer-logo-img" onerror="this.style.display='none'">
+            <span class="footer-brand-name">Bias Retail</span>
+          </a>
+          <p>Curating exceptional retail ecosystems and empowering premier global brands across the UAE and beyond.</p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/company/al-ghurair-retail/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+            <a href="https://www.instagram.com/thefaceshopuae/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+            <a href="#" class="social-link" aria-label="Twitter">X</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@biasretail.com">contact@biasretail.com</a></li>
+            <li><a href="tel:+97141234567">+971 4 123 4567</a></li>
+            <li style="color:var(--text-muted); font-size:0.85rem; font-weight:300;">Dubai, United Arab Emirates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bias Retail LLC. All Rights Reserved. &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="#" style="color:var(--text-muted);">Terms of Use</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
