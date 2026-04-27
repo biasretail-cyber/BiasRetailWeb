@@ -138,3 +138,35 @@ jobs:
           scm('H/5 * * * *')
         }
       }
+  - script: |
+      def repoUrl = System.getenv('BIASRETAIL_REPO_URL') ?: 'https://github.com/biasretail-cyber/BiasRetailWeb.git'
+      def branchName = System.getenv('BIASRETAIL_BRANCH') ?: 'main'
+      def credentialsId = System.getenv('BIASRETAIL_CREDENTIALS_ID') ?: (System.getenv('JENKINS_PIPELINE_CREDENTIALS_ID') ?: '')
+
+      pipelineJob('biasretail') {
+        description('CI/CD entrypoint for the standalone Bias Retail website repo.')
+        logRotator {
+          numToKeep(20)
+          artifactNumToKeep(10)
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url(repoUrl)
+                  if (credentialsId?.trim()) {
+                    credentials(credentialsId)
+                  }
+                }
+                branch(branchName)
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers {
+          scm('H/5 * * * *')
+        }
+      }

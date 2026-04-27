@@ -1,0 +1,4 @@
+# Secrets and per-host state — never commit.
+.env
+ssh/
+*.log

@@ -14,6 +14,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /opt/admin-portal:/srv/admin-portal:ro
+      - /opt/zaadcore-site:/srv/zaadcore-site:ro
       - caddy-data:/data
       - caddy-config:/config
       - caddy-logs:/var/log/caddy

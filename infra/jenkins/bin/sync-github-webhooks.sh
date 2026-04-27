@@ -22,6 +22,7 @@ if [[ ${#repos[@]} -eq 0 ]]; then
     'zaadcore/zd_cloud'
     'zaadcore/zaadcore_website'
     'zaadcore/basil-retail-cms'
+    'biasretail-cyber/BiasRetailWeb'
   )
 fi
 

@@ -1,0 +1,27 @@
+# docs-sync stack — one container, sleep-loop, mounts SSH deploy key + env.
+#
+# Run on the VPS with:
+#   docker compose up -d
+#
+# Stop with `docker compose down`. The repo checkout persists in the named
+# volume `docs-sync-repo` across restarts, so we don't re-clone every time the
+# container restarts.
+
+services:
+  docs-sync:
+    build: .
+    image: zaadcore/docs-sync:latest
+    container_name: docs-sync
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Use the mounted deploy key for all git-over-SSH calls. StrictHostKeyChecking
+      # accepts GitHub's host key on first contact and remembers it in /tmp (writable,
+      # unlike the read-only key mount).
+      GIT_SSH_COMMAND: "ssh -i /root/.ssh-deploy/id_ed25519 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/known_hosts -o IdentitiesOnly=yes"
+    volumes:
+      - docs-sync-repo:/workspace/repo
+      - ./ssh:/root/.ssh-deploy:ro
+
+volumes:
+  docs-sync-repo:

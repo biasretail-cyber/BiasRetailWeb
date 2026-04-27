@@ -12,6 +12,7 @@ Cowork (the Claude desktop app) can plug into external services via MCP connecto
 | **Google Drive** | Search and fetch docs (read-only at the connector level). | Zaadcore shared drive once created |
 | **Google Calendar** | Create, update, and check events. | `zaadcore@gmail.com` calendar |
 | **Claude-in-Chrome** | Browser automation for web apps that don't have an MCP. | Any site |
+| **Akaunting** | Manage invoices/expenses. Automates partner distribution via script. | `https://books.zaadcore.cloud` |
 
 ## How to add a new connector
 
@@ -34,4 +35,4 @@ When a task can be done by multiple tools, Claude should prefer in this order:
 - **Hostinger** — no official MCP today; use Chrome MCP against hPanel or the Hostinger API with `HOSTINGER_API_TOKEN`.
 - **Stripe** — there is an MCP; evaluate for invoicing automation.
 - **Outline (docs wiki)** — Outline has a REST API. Once the wiki is live, evaluate a thin MCP or Cowork skill that lets Claude read/write wiki docs directly. Until then, link to wiki docs by URL.
-- **Akaunting (bookkeeping)** — Akaunting exposes a REST API (auth via app token). Worth a thin wrapper for "create invoice from ClickUp task" / "log expense from Gmail receipt" flows. Until then, Claude drives it via Chrome MCP against `https://books.zaadcore.cloud`.
+- **Outline (docs wiki)** — Outline has a REST API. Once the wiki is live, evaluate a thin MCP or Cowork skill that lets Claude read/write wiki docs directly. Until then, link to wiki docs by URL.

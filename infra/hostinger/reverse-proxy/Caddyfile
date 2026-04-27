@@ -56,12 +56,22 @@ auth.zaadcore.cloud {
     }
 }
 
-# ── basil-cms.zaadcore.cloud — Basil Retail Directus ───────────────
-basil-cms.zaadcore.cloud {
+# ── bias-cms.zaadcore.cloud — Bias Retail Directus ─────────────────
+bias-cms.zaadcore.cloud, basil-cms.zaadcore.cloud {
     import secure_headers
     encode zstd gzip
 
     reverse_proxy basil-retail-cms:8055 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+
+# ── biasretail.zaadcore.cloud — Bias Retail website ─────────────────
+biasretail.zaadcore.cloud {
+    import secure_headers
+    encode zstd gzip
+
+    reverse_proxy biasretail-web:3000 {
         header_up X-Real-IP {remote_host}
     }
 }
@@ -88,6 +98,30 @@ admin.zaadcore.cloud {
     #     file_server
     # }
 
-    root * /srv/admin-portal
+    route {
+        @jenkins path /jenkins /jenkins/*
+        handle @jenkins {
+            reverse_proxy jenkins:8080 {
+                header_up X-Real-IP {remote_host}
+            }
+        }
+
+        handle {
+            root * /srv/admin-portal
+            file_server
+        }
+    }
+}
+
+# ── zaadcore.com — Public landing site ───────────────────────────────
+www.zaadcore.com {
+    redir https://zaadcore.com{uri} permanent
+}
+
+zaadcore.com {
+    import secure_headers
+    encode zstd gzip
+
+    root * /srv/zaadcore-site
     file_server
 }

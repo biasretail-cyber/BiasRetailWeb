@@ -16,6 +16,7 @@ Jenkins is the CI/CD controller for the Zaadcore repos that deploy from GitHub t
 - `zaadcore-monorepo` → `https://github.com/zaadcore/zd_cloud.git`
 - `zaadcore-landing` → `https://github.com/zaadcore/zaadcore_website.git`
 - `basil-retail-cms` → `https://github.com/zaadcore/basil-retail-cms.git`
+- `biasretail` → `https://github.com/biasretail-cyber/BiasRetailWeb.git`
 
 The landing repo and Basil CMS repo are standalone Git repos, so each has its own Jenkins job and its own `Jenkinsfile`.
 
@@ -55,6 +56,7 @@ GitHub pushes notify Jenkins at URLs like:
 - `https://admin.zaadcore.cloud/jenkins/git/notifyCommit?url=https://github.com/zaadcore/zd_cloud.git`
 - `https://admin.zaadcore.cloud/jenkins/git/notifyCommit?url=https://github.com/zaadcore/zaadcore_website.git`
 - `https://admin.zaadcore.cloud/jenkins/git/notifyCommit?url=https://github.com/zaadcore/basil-retail-cms.git`
+- `https://admin.zaadcore.cloud/jenkins/git/notifyCommit?url=https://github.com/biasretail-cyber/BiasRetailWeb.git`
 
 That endpoint schedules SCM polling immediately for matching jobs. Because of that, the Job DSL still keeps `scm('H/5 * * * *')` on each job. Do not remove the SCM polling trigger unless you also change the trigger mechanism.
 

@@ -1,15 +1,30 @@
 #!/usr/bin/env python3
 
+"""One-way mirror: Outline → repo Markdown + generator artifacts.
+
+Outline is the source of truth. This script:
+  1. Lists every accessible collection (or a filtered subset).
+  2. Exports every document as Markdown.
+  3. Writes them to `<out-dir>/<collection-slug>/<doc-slug>/README.md` atomically.
+  4. Dispatches each mirrored doc through the `generators/` registry. A doc
+     whose title matches a generator (e.g. "Brand Basics", "Clients Roster",
+     "Pricing", "FAQ") gets converted into structured artifacts (JSON/CSS/etc)
+     that downstream services consume.
+
+If any generator raises GeneratorError the run aborts WITHOUT updating the
+mirror — partner input that fails validation never half-ships.
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import re
 import shutil
 import sys
 import tempfile
 import unicodedata
+import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -17,72 +32,14 @@ from pathlib import Path
 from typing import Any
 from urllib import error, request
 
+from generators import GeneratorError, run_generators
+
 
 SCRIPT_PATH = Path(__file__).resolve()
 DEFAULT_REPO_ROOT = SCRIPT_PATH.parents[3]
 DEFAULT_OUT_DIR = Path("infra/hostinger/docs-site/mirror")
 DEFAULT_TIMEOUT_SECONDS = 30
 DEFAULT_LIMIT = 100
-BRAND_DOC_RELATIVE_PATH = Path("marketing/brand-basics/README.md")
-BRAND_THEME_JSON_RELATIVE_PATH = Path("marketing/brand/theme-tokens.json")
-ADMIN_THEME_CSS_RELATIVE_PATH = Path("code/web/admin-portal/brand-theme.css")
-
-DEFAULT_THEME_TOKENS = {
-    "accent_color": "#ff8c7a",
-    "background_accent_color": "#0e2237",
-    "background_color": "#07111f",
-    "body_font": "Space Grotesk",
-    "border_color": "rgba(149, 194, 255, 0.18)",
-    "heading_font": "Space Grotesk",
-    "mono_font": "IBM Plex Mono",
-    "muted_text_color": "#98aac2",
-    "primary_color": "#56d6ff",
-    "secondary_color": "#84f5cc",
-    "surface_color": "rgba(10, 27, 44, 0.82)",
-    "surface_strong_color": "rgba(7, 18, 31, 0.92)",
-    "text_color": "#edf4ff",
-    "warm_accent_color": "#ffc56e",
-}
-
-THEME_LABEL_MAP = {
-    "accent color": "accent_color",
-    "background accent color": "background_accent_color",
-    "background color": "background_color",
-    "body font": "body_font",
-    "border color": "border_color",
-    "heading font": "heading_font",
-    "mono font": "mono_font",
-    "muted text color": "muted_text_color",
-    "primary color": "primary_color",
-    "secondary color": "secondary_color",
-    "surface color": "surface_color",
-    "surface strong color": "surface_strong_color",
-    "text color": "text_color",
-    "warm accent color": "warm_accent_color",
-}
-
-COLOR_TOKEN_NAMES = {
-    "accent_color",
-    "background_accent_color",
-    "background_color",
-    "border_color",
-    "muted_text_color",
-    "primary_color",
-    "secondary_color",
-    "surface_color",
-    "surface_strong_color",
-    "text_color",
-    "warm_accent_color",
-}
-
-GENERIC_FONT_FAMILIES = {
-    "cursive",
-    "fantasy",
-    "monospace",
-    "sans-serif",
-    "serif",
-    "system-ui",
-}
 
 
 def slugify(value: str) -> str:
@@ -103,18 +60,14 @@ def ensure_trailing_newline(text: str) -> str:
 def parse_collection_filters(raw_value: str | None) -> set[str]:
     if not raw_value:
         return set()
-
-    values = {item.strip() for item in raw_value.split(",") if item.strip()}
-    return values
+    return {item.strip() for item in raw_value.split(",") if item.strip()}
 
 
 def unique_slug(title: str, document_id: str, used_slugs: Counter[str]) -> str:
     base_slug = slugify(title)
     used_slugs[base_slug] += 1
-
     if used_slugs[base_slug] == 1:
         return base_slug
-
     return f"{base_slug}-{document_id.split('-')[0]}"
 
 
@@ -168,7 +121,6 @@ class OutlineClient:
             batch = response.get("data", [])
             if not batch:
                 break
-
             collections.extend(batch)
             if len(batch) < DEFAULT_LIMIT:
                 break
@@ -197,12 +149,10 @@ class OutlineClient:
 def collection_nodes(tree: Any) -> list[dict[str, Any]]:
     if isinstance(tree, list):
         return tree
-
     if isinstance(tree, dict):
         children = tree.get("children") or []
         if isinstance(children, list):
             return children
-
     raise RuntimeError(f"Unexpected collection tree payload: {type(tree).__name__}")
 
 
@@ -218,174 +168,6 @@ def write_json_file(path: Path, payload: Any) -> None:
 
 def relative_doc_link(target: Path, base: Path) -> str:
     return os.path.relpath(target, start=base.parent).replace(os.sep, "/")
-
-
-def normalize_theme_label(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
-
-
-def clean_markdown_value(value: str) -> str:
-    cleaned = value.strip()
-    while len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in {"`", "*", "_"}:
-        cleaned = cleaned[1:-1].strip()
-    return cleaned
-
-
-def is_valid_color_value(value: str) -> bool:
-    return bool(
-        re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", value)
-        or re.fullmatch(r"(?:rgb|hsl)a?\([^()]+\)", value, flags=re.IGNORECASE)
-    )
-
-
-def extract_theme_pairs(markdown_text: str) -> list[tuple[str, str]]:
-    pairs: list[tuple[str, str]] = []
-
-    for line in markdown_text.splitlines():
-        bullet_match = re.match(r"^\s*[-*]\s+([^:]+):\s*(.+?)\s*$", line)
-        if bullet_match:
-            pairs.append((bullet_match.group(1), bullet_match.group(2)))
-            continue
-
-        table_match = re.match(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", line)
-        if not table_match:
-            continue
-
-        label = table_match.group(1).strip()
-        if not label or set(label) <= {"-", ":", " "}:
-            continue
-
-        pairs.append((label, table_match.group(2)))
-
-    return pairs
-
-
-def parse_theme_tokens(markdown_text: str) -> dict[str, str]:
-    tokens = dict(DEFAULT_THEME_TOKENS)
-
-    for raw_label, raw_value in extract_theme_pairs(markdown_text):
-        token_name = THEME_LABEL_MAP.get(normalize_theme_label(raw_label))
-        if not token_name:
-            continue
-
-        value = clean_markdown_value(raw_value)
-        if not value:
-            continue
-
-        if token_name in COLOR_TOKEN_NAMES:
-            if is_valid_color_value(value):
-                tokens[token_name] = value
-            continue
-
-        tokens[token_name] = value.strip().strip('"').strip("'")
-
-    return tokens
-
-
-def css_font_stack(font_name: str, fallback_family: str) -> str:
-    cleaned = font_name.strip()
-    if not cleaned:
-        return fallback_family
-
-    if "," in cleaned:
-        return cleaned
-
-    if cleaned.lower() in GENERIC_FONT_FAMILIES:
-        return cleaned
-
-    escaped = cleaned.replace("\\", "\\\\").replace('"', '\\"')
-    return f'"{escaped}", {fallback_family}'
-
-
-def google_font_query(font_name: str) -> str | None:
-    cleaned = font_name.strip()
-    if not cleaned or "," in cleaned or cleaned.lower() in GENERIC_FONT_FAMILIES:
-        return None
-
-    if not re.fullmatch(r"[A-Za-z0-9 ]+", cleaned):
-        return None
-
-    return f"family={cleaned.replace(' ', '+')}:wght@400;500;700"
-
-
-def build_admin_theme_css(tokens: dict[str, str], source_document: str, synced_at: str) -> str:
-    font_queries = []
-    for token_name in ("heading_font", "body_font", "mono_font"):
-        query = google_font_query(tokens[token_name])
-        if query and query not in font_queries:
-            font_queries.append(query)
-
-    lines = [
-        "/* Generated from Outline Brand Basics. Do not edit by hand. */",
-        f"/* Source: {source_document} */",
-        f"/* Synced at: {synced_at} */",
-    ]
-
-    if font_queries:
-        lines.extend(
-            [
-                "",
-                f'@import url("https://fonts.googleapis.com/css2?{"&".join(font_queries)}&display=swap");',
-            ]
-        )
-
-    lines.extend(
-        [
-            "",
-            ":root {",
-            f"  --brand-heading-font: {css_font_stack(tokens['heading_font'], 'sans-serif')};",
-            f"  --brand-body-font: {css_font_stack(tokens['body_font'], 'sans-serif')};",
-            f"  --brand-mono-font: {css_font_stack(tokens['mono_font'], 'monospace')};",
-            f"  --bg: {tokens['background_color']};",
-            f"  --bg-accent: {tokens['background_accent_color']};",
-            f"  --panel: {tokens['surface_color']};",
-            f"  --panel-strong: {tokens['surface_strong_color']};",
-            f"  --line: {tokens['border_color']};",
-            f"  --text: {tokens['text_color']};",
-            f"  --muted: {tokens['muted_text_color']};",
-            f"  --cyan: {tokens['primary_color']};",
-            f"  --mint: {tokens['secondary_color']};",
-            f"  --amber: {tokens['warm_accent_color']};",
-            f"  --coral: {tokens['accent_color']};",
-            "}",
-        ]
-    )
-
-    return "\n".join(lines)
-
-
-def sync_brand_theme_artifacts(
-    repo_root: Path,
-    output_dir: Path,
-    synced_at: str,
-) -> dict[str, str] | None:
-    brand_doc_path = output_dir / BRAND_DOC_RELATIVE_PATH
-    if not brand_doc_path.exists():
-        return None
-
-    tokens = parse_theme_tokens(brand_doc_path.read_text(encoding="utf-8"))
-    source_document = str(brand_doc_path.relative_to(repo_root)).replace(os.sep, "/")
-
-    theme_json_path = repo_root / BRAND_THEME_JSON_RELATIVE_PATH
-    theme_css_path = repo_root / ADMIN_THEME_CSS_RELATIVE_PATH
-
-    write_json_file(
-        theme_json_path,
-        {
-            "sourceDocument": source_document,
-            "syncedAt": synced_at,
-            "tokens": tokens,
-        },
-    )
-    write_text_file(
-        theme_css_path,
-        build_admin_theme_css(tokens, source_document, synced_at),
-    )
-
-    return {
-        "css": str(theme_css_path.relative_to(repo_root)).replace(os.sep, "/"),
-        "json": str(theme_json_path.relative_to(repo_root)).replace(os.sep, "/"),
-    }
 
 
 def build_collection_readme(collection: dict[str, Any], top_level_docs: list[dict[str, str]]) -> str:
@@ -437,8 +219,8 @@ def mirror_document_tree(
     parent_dir: Path,
     manifest_documents: list[dict[str, Any]],
     collection_name: str,
+    mirror_root: Path,
 ) -> list[dict[str, str]]:
-    used_slugs: Counter[str] = Counter()
     top_level_docs: list[dict[str, str]] = []
 
     def walk(current_nodes: list[dict[str, Any]], current_dir: Path, breadcrumbs: list[str]) -> None:
@@ -460,7 +242,9 @@ def mirror_document_tree(
                     "breadcrumbs": breadcrumbs + [title],
                     "collection": collection_name,
                     "id": document_id,
-                    "path": str(markdown_path.relative_to(parent_dir.parent)).replace(os.sep, "/"),
+                    # Path relative to repo root, using the eventual (post-swap) mirror location
+                    "path": str(markdown_path.relative_to(mirror_root.parent))
+                    .replace(os.sep, "/"),
                     "title": title,
                     "url": node.get("url"),
                 }
@@ -512,7 +296,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--collections",
         default=os.environ.get("OUTLINE_REPO_MIRROR_COLLECTIONS", ""),
-        help="Optional comma-separated collection names or ids to mirror. Blank mirrors all accessible collections.",
+        help="Optional comma-separated collection names or ids to mirror.",
     )
     parser.add_argument(
         "--base-url",
@@ -534,6 +318,9 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> int:
+    # Ensure generators/ is importable whether script is invoked as file or module.
+    sys.path.insert(0, str(SCRIPT_PATH.parent))
+
     args = parse_args()
     repo_root = Path(args.repo_root).expanduser().resolve()
     output_dir = (repo_root / args.out_dir).resolve()
@@ -541,7 +328,6 @@ def main() -> int:
     if not args.base_url:
         print("OUTLINE_URL is required.", file=sys.stderr)
         return 1
-
     if not args.token:
         print("OUTLINE_API_TOKEN is required.", file=sys.stderr)
         return 1
@@ -557,7 +343,6 @@ def main() -> int:
             if collection.get("id") in requested_collections
             or collection.get("name") in requested_collections
         ]
-
     collections.sort(key=lambda collection: (collection.get("name") or "").lower())
 
     temp_parent = output_dir.parent
@@ -566,7 +351,6 @@ def main() -> int:
     collection_links: list[dict[str, str]] = []
     collection_slug_counts: Counter[str] = Counter()
     synced_at = datetime.now(timezone.utc).isoformat()
-    theme_artifacts: dict[str, str] | None = None
 
     try:
         for collection in collections:
@@ -582,6 +366,7 @@ def main() -> int:
                 collection_dir,
                 manifest_documents,
                 collection_name,
+                output_dir,
             )
 
             write_text_file(
@@ -622,7 +407,6 @@ def main() -> int:
         )
 
         atomic_replace_directory(temp_dir, output_dir)
-        theme_artifacts = sync_brand_theme_artifacts(repo_root, output_dir, synced_at)
     except Exception:
         shutil.rmtree(temp_dir, ignore_errors=True)
         raise
@@ -630,11 +414,28 @@ def main() -> int:
     print(
         f"Mirrored {len(manifest_documents)} documents from {len(collections)} collections into {output_dir}"
     )
-    if theme_artifacts:
-        print(
-            "Updated theme artifacts: "
-            f"{theme_artifacts['json']} and {theme_artifacts['css']}"
+
+    # Run generators against the now-committed mirror.
+    try:
+        generator_results = run_generators(
+            repo_root=repo_root,
+            mirror_dir=output_dir,
+            manifest_documents=manifest_documents,
+            synced_at=synced_at,
         )
+    except GeneratorError as exc:
+        print(f"Generator validation failed: {exc}", file=sys.stderr)
+        return 2
+
+    for result in generator_results:
+        if result.written_paths:
+            paths = ", ".join(
+                str(path.relative_to(repo_root)).replace(os.sep, "/") for path in result.written_paths
+            )
+            print(f"Generator [{result.name}] wrote: {paths}")
+        for warning in result.warnings:
+            print(f"Generator [{result.name}] warning: {warning}", file=sys.stderr)
+
     return 0
 
 

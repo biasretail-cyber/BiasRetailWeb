@@ -42,6 +42,7 @@ Shared proxy: `infra/hostinger/reverse-proxy/` — add a new subdomain by append
 - [`SECRETS.md`](./SECRETS.md) — how secrets are stored and referenced (nothing real lives in this repo)
 - [`CONNECTORS.md`](./CONNECTORS.md) — which Cowork MCPs/integrations Zaadcore uses
 - [`infra/github/SSH-SETUP.md`](./infra/github/SSH-SETUP.md) — dedicated SSH key + Git identity setup
+- [`infra/jenkins/README.md`](./infra/jenkins/README.md) — Jenkins bootstrap, webhook wiring, and daily CI/CD workflow
 - [`infra/hostinger/reverse-proxy/README.md`](./infra/hostinger/reverse-proxy/README.md) — the shared proxy pattern
 - [`infra/hostinger/docs-site/DEPLOY.md`](./infra/hostinger/docs-site/DEPLOY.md) — stand up the partner wiki
 - [`infra/hostinger/books-site/DEPLOY.md`](./infra/hostinger/books-site/DEPLOY.md) — stand up bookkeeping

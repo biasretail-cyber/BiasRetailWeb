@@ -11,6 +11,8 @@ add it here first so both Akaunting and this reference stay aligned.
 | `Productized services` | Fixed-price packages |
 | `Reselling / markup` | Third-party software marked up to the client |
 | `Interest / other` | Bank interest, refunds, miscellaneous |
+| `Stream A (WorkforceOS)` | Revenue from WorkforceOS SaaS or licenses (20% Dev Reserve) |
+| `Stream B (Services)` | Revenue from consulting, e-commerce, or bespoke apps (15% Sales Incentive) |
 
 ## Expenses — operating
 
@@ -38,3 +40,11 @@ add it here first so both Akaunting and this reference stay aligned.
 
 Tag with `billable: true` + the client's code in Akaunting.
 Keeps the P&L clean and makes reimbursement easy.
+
+## Tags — Sales Incentives (Stream B)
+
+For Stream B revenue, tag the invoice with the partner who closed the deal to trigger the 15% incentive calculation:
+- `#closer-jasim`
+- `#closer-muhzin`
+- `#closer-haami`
+- `#closer-aslam`

@@ -53,7 +53,44 @@ docker compose logs -f authentik-server authentik-worker
 
 Wait until `https://auth.zaadcore.cloud` serves the Authentik login page.
 
-## 5. Bootstrap admin SSO
+## 5. Configure Google SSO source
+
+Create a Google OAuth client for Authentik.
+
+1. Go to Google Cloud Console → APIs & Services → Credentials.
+2. Create or reuse a project for Zaadcore auth.
+3. Create an OAuth client of type **Web application**.
+4. Add this redirect URI exactly:
+
+```text
+https://auth.zaadcore.cloud/source/oauth/callback/google/
+```
+
+5. Copy the client id and secret into `/opt/auth-site/.env` as:
+
+```text
+AUTHENTIK_GOOGLE_CLIENT_ID=...
+AUTHENTIK_GOOGLE_CLIENT_SECRET=...
+```
+
+6. Run the Google SSO bootstrap:
+
+```bash
+cd /opt/auth-site
+set -a
+. ./.env
+set +a
+
+AUTHENTIK_URL=https://auth.zaadcore.cloud ./configure-google-sso.sh
+```
+
+That script will:
+
+- create or update the `google` OAuth source in Authentik
+- wire it to `default-source-authentication` and `default-source-enrollment`
+- attach it to the `default-authentication-identification` stage
+
+## 6. Bootstrap admin SSO
 
 Run the bootstrap script from the VPS after Authentik is reachable.
 
@@ -73,7 +110,7 @@ That script will:
 - create or update the `zaadcore-admin` application
 - attach that provider to the embedded outpost
 
-## 6. Turn on admin protection
+## 7. Turn on admin protection
 
 After the bootstrap script succeeds, update the admin block in `../reverse-proxy/Caddyfile` to the authenticated route that is already staged in comments, then reload Caddy.
 
@@ -90,6 +127,6 @@ Test the flow in this order:
 3. Sign in.
 4. Confirm you land back on the admin portal.
 
-## 7. Roll back if needed
+## 8. Roll back if needed
 
 If admin SSO breaks access, restore the public admin block in `../reverse-proxy/Caddyfile` and reload the reverse proxy. The Authentik stack itself can stay up while you debug the provider or outpost wiring.
